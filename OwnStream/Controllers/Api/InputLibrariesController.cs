@@ -65,6 +65,9 @@ public class InputLibrariesController(DatabaseContext db, IFfmpegJobQueueService
 		if (request.Type != null)
 			library.Type = ToLibraryType(request.Type);
 
+		if (request.DeleteOnConvert != null)
+			library.DeleteOnConvert = request.DeleteOnConvert.Value;
+
 		if (request.TranscodeLibraryId != null)
 		{
 			if (!Guid.TryParse(request.TranscodeLibraryId, out Guid transcodeLibraryId))

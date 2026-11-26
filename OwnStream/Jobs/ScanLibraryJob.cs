@@ -125,7 +125,7 @@ public partial class ScanLibraryJob : IJob
 			await queueService.EnqueueAsync("TranscodeFull", movie.Filename,
 				Path.Join(transcodeLibrary.Path, videoId.ToString()), new TranscodeJob.Arguments
 				{
-					DeleteAfterTranscode = false,
+					DeleteAfterTranscode = inputLibrary.DeleteOnConvert,
 					Metadata = null,
 					VideoId = videoId,
 					LibraryId = transcodeLibrary.Id
@@ -239,7 +239,7 @@ public partial class ScanLibraryJob : IJob
 				await queueService.EnqueueAsync("TranscodeFull", episode.Filename,
 					Path.Join(transcodeLibrary.Path, videoId.ToString()), new TranscodeJob.Arguments
 					{
-						DeleteAfterTranscode = false,
+						DeleteAfterTranscode = inputLibrary.DeleteOnConvert,
 						Metadata = null,
 						VideoId = videoId,
 						LibraryId = transcodeLibrary.Id
@@ -298,7 +298,7 @@ public partial class ScanLibraryJob : IJob
 			await queueService.EnqueueAsync("TranscodeFull", episode.Filename,
 				Path.Join(transcodeLibrary.Path, videoId.ToString()), new TranscodeJob.Arguments
 				{
-					DeleteAfterTranscode = false,
+					DeleteAfterTranscode = inputLibrary.DeleteOnConvert,
 					Metadata = null,
 					VideoId = videoId,
 					LibraryId = transcodeLibrary.Id

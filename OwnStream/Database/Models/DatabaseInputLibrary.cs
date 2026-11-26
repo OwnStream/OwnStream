@@ -8,6 +8,7 @@ public class DatabaseInputLibrary
 	public string Name { get; set; }
 	public string Path { get; set; }
 	public InputLibraryType Type { get; set; }
+	public bool DeleteOnConvert { get; set; }
 
 	public enum InputLibraryType
 	{
