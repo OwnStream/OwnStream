@@ -184,7 +184,7 @@ public class TranscodeJob : IJob
 			{
 				if (res.Channels > audio.Channels) continue;
 				string key =
-					$"a-{res.Codec}_{res.Bitrate}_{res.Channels}-{audio.Index}-{audio.Language}-{audio.Title.RemoveInvalidFileNameChars(null)}";
+					$"a-{res.Codec}_{res.Bitrate}_{res.Channels}-{audio.Index}-{audio.Language}-{string.Join("", audio.Title.RemoveInvalidFileNameChars(null).Take(25))}";
 				int audioIndex = audioStreams.Count;
 				complexFilter.Add($"[0:{audio.Index}]anull[{key}]");
 				mapArgs.Add($"-map \"[{key}]\"");
