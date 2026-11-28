@@ -250,4 +250,14 @@ public static class Utils
 			return false;
 		}
 	}
+
+	public static DirectoryInfo CreateTempSubdirectory(string prefix)
+	{
+		string? envOverride = Environment.GetEnvironmentVariable("OWNSTREAM_LARGE_TMP_DIR");
+		if (envOverride == null)
+			return Directory.CreateTempSubdirectory(prefix);
+
+		string suffix = Random.Shared.GetHexString(6);
+		return Directory.CreateDirectory(Path.Join(envOverride, prefix + suffix));
+	}
 }

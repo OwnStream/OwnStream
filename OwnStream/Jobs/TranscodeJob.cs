@@ -70,7 +70,7 @@ public class TranscodeJob : IJob
 		string existingPath = Path.Join(library.Path, args.VideoId.ToString());
 		if (Directory.Exists(existingPath)) Directory.Delete(existingPath, recursive: true);
 
-		DirectoryInfo tmpDir = Directory.CreateTempSubdirectory("os_transcode_");
+		DirectoryInfo tmpDir = Utils.CreateTempSubdirectory("os_transcode_");
 		DirectoryInfo tmpFingerprintsDir = Directory.CreateTempSubdirectory("os_fingerprint_");
 		conv.AddParameter("-hide_banner", ParameterPosition.PreInput);
 		IVideoStream video = media.VideoStreams.First();
