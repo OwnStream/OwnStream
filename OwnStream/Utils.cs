@@ -93,16 +93,23 @@ public static class Utils
 	public static string RemoveInvalidFileNameChars(this string? fileName, char? replaceChar = '_')
 	{
 		if (fileName == null) return "";
+		string replaceString = replaceChar?.ToString() ?? "";
 		foreach (char c in Path.GetInvalidFileNameChars())
-			fileName = fileName.Replace(c.ToString(), replaceChar?.ToString() ?? "");
+			fileName = fileName.Replace(c.ToString(), replaceString);
 
 		return fileName
 			// for some reason (at least on linux) " is not an invalid file name char
 			// i mean it probably is valid but it breaks stuff so im testing it here too
-			.Replace("\"", replaceChar?.ToString() ?? "")
+			.Replace("\"", replaceString)
+			// same with &
+			.Replace("&", replaceString)
+			// also remove spaces just to be sure
+			.Replace(" ", "_")
+			// honestly im considering just removing any non alphanumeric characters
+			// future kuylar, if you end up here, do that ^
 			// https://github.com/OwnStream/OwnStream/issues/19
-			.Replace("[", replaceChar?.ToString() ?? "")
-			.Replace("]", replaceChar?.ToString() ?? "");
+			.Replace("[", replaceString)
+			.Replace("]", replaceString);
 	}
 
 	public static TValue? FirstNonEmptyValue<TItem, TValue>(this IEnumerable<TItem> items, Func<TItem, TValue> func,
